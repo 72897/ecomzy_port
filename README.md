@@ -18,6 +18,8 @@ In a shop with many products and no search, people scroll, give up and leave. If
 - Search, categories and sorting that are kept in the address, so a result can be shared
 - Product pages with similar products
 - Cart with quantities and total that stays after a reload
+- Discount codes: try `WELCOME10`
+- Delivery costs, and a hint how much is missing for free delivery
 - Built-in product list when the online one cannot be reached
 
 ## Built with
