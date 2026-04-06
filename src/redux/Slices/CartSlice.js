@@ -23,11 +23,15 @@ export const CartSlice = createSlice({
       if (item && item.quantity > 1) item.quantity -= 1;
     },
     clear: () => [],
+    restore: (state, action) => {
+      const { item, index } = action.payload;
+      if (!state.some((i) => i.id === item.id)) state.splice(index, 0, item);
+    },
     remove: (state, action) => {
       return state.filter((item) => item.id !== action.payload);
     },
   },
 });
 
-export const { add, decrease, remove, clear } = CartSlice.actions;
+export const { add, decrease, remove, clear, restore } = CartSlice.actions;
 export default CartSlice.reducer;

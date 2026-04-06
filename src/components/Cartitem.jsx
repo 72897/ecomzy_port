@@ -1,6 +1,6 @@
 import { AiFillDelete } from "react-icons/ai";
 import { useDispatch } from "react-redux";
-import { add, decrease, remove } from "../redux/Slices/CartSlice";
+import { add, decrease, remove, restore } from "../redux/Slices/CartSlice";
 import { toast } from "react-hot-toast";
 
 const CartItem = ({ item, itemIndex }) => {
@@ -8,7 +8,20 @@ const CartItem = ({ item, itemIndex }) => {
 
   const removeFromCart = () => {
     dispatch(remove(item.id));
-    toast.success("Item Removed");
+    toast((t) => (
+      <span>
+        Item removed{" "}
+        <button
+          className="underline font-semibold"
+          onClick={() => {
+            dispatch(restore({ item, index: itemIndex }));
+            toast.dismiss(t.id);
+          }}
+        >
+          Undo
+        </button>
+      </span>
+    ));
   };
 
   return (
@@ -44,12 +57,13 @@ const CartItem = ({ item, itemIndex }) => {
                 +
               </button>
             </div>
-            <div
-              className="text-red-800  bg-red-200 group hover:bg-red-400 transition-transform duration-300 cursor-pointer rounded-full p-3 mr-3"
+            <button
+              aria-label={`Remove ${item.title}`}
+              className="text-red-800 bg-red-200 hover:bg-red-400 cursor-pointer rounded-full p-3 mr-3"
               onClick={removeFromCart}
             >
               <AiFillDelete />
-            </div>
+            </button>
           </div>
         </div>
       </div>
