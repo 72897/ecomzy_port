@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import { useSearchParams } from "react-router-dom";
 import Product from "../components/Product";
 import Spinner from "../components/Spinner";
@@ -8,10 +9,14 @@ const Home = () => {
   const [shop, setShop] = useState(null);
   // Filters live in the address, so Back and shared links keep them
   const [params, setParams] = useSearchParams();
+  const wishlist = useSelector((state) => state.wishlist);
+  const wishedOnly = params.get("wished") === "1";
   const filters = {
     query: params.get("q") ?? "",
     category: params.get("category") ?? "",
     sort: params.get("sort") ?? "",
+    max: Number(params.get("max")) || 0,
+    ids: wishedOnly ? wishlist : null,
   };
 
   useEffect(() => {
@@ -51,6 +56,15 @@ const Home = () => {
           <option value="high">Price: high to low</option>
           <option value="rating">Best rated</option>
         </select>
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-4">
+        <label>
+          Up to ${" "}
+          <input type="number" min="0" value={filters.max || ""} onChange={(e) => change("max", e.target.value)} className={`${field} w-24`} />
+        </label>
+        <label>
+          <input type="checkbox" checked={wishedOnly} onChange={(e) => change("wished", e.target.checked ? "1" : "")} /> Only my wishlist ({wishlist.length})
+        </label>
       </div>
       {shop.offline && <p role="status" className="mt-3 text-amber-800">The shop service is not answering. Showing a saved list, prices may be old.</p>}
       <p className="mt-3 text-gray-600" aria-live="polite">{products.length} products</p>

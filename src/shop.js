@@ -1,8 +1,13 @@
-export function selectProducts(products, { query, category, sort }) {
+export function selectProducts(products, { query, category, sort, max = 0, ids = null }) {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const list = products.filter((product) => {
     const text = `${product.title} ${product.description}`.toLowerCase();
-    return (!category || product.category === category) && words.every((word) => text.includes(word));
+    return (
+      (!category || product.category === category) &&
+      (!max || product.price <= max) &&
+      (!ids || ids.includes(product.id)) &&
+      words.every((word) => text.includes(word))
+    );
   });
   if (sort === "low") list.sort((a, b) => a.price - b.price);
   if (sort === "high") list.sort((a, b) => b.price - a.price);

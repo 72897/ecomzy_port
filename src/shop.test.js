@@ -19,3 +19,10 @@ test("the built in list is used when the API fails, and the API is asked again l
   const good = async () => ({ ok: true, json: async () => [{ id: 9 }] });
   expect(await loadProducts(good)).toEqual({ products: [{ id: 9 }], offline: false });
 });
+test("highest price and wishlist", () => {
+  const cheap = selectProducts(products, { ...options, max: 10 });
+  expect(cheap.length).toBeGreaterThan(0);
+  expect(cheap.every((product) => product.price <= 10)).toBe(true);
+  expect(selectProducts(products, { ...options, ids: [2, 1] }).map((product) => product.id)).toEqual([1, 2]);
+  expect(selectProducts(products, { ...options, ids: [] })).toEqual([]);
+});

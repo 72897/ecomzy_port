@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import CartButton from "../components/CartButton";
 import Rating from "../components/Rating";
+import WishButton from "../components/WishButton";
 import Spinner from "../components/Spinner";
 import { loadProducts } from "../shop";
 
@@ -34,7 +35,10 @@ const ProductPage = () => {
           <Rating rating={product.rating} />
           <p>{product.description}</p>
           <p className="text-2xl font-semibold text-green-700">${product.price.toFixed(2)}</p>
-          <CartButton product={product} />
+          <div className="flex items-center gap-4">
+            <CartButton product={product} />
+            <WishButton product={product} />
+          </div>
         </div>
       </div>
       {similar.length > 0 && <h2 className="text-xl font-bold">Similar products</h2>}
