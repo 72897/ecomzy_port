@@ -4,11 +4,31 @@ import CartButton from "../components/CartButton";
 import Rating from "../components/Rating";
 import WishButton from "../components/WishButton";
 import Spinner from "../components/Spinner";
-import { loadProducts } from "../shop";
+import { loadProducts, rememberSeen } from "../shop";
+
+const SmallList = ({ title, products }) =>
+  products.length > 0 && (
+    <section className="mt-6">
+      <h2 className="text-xl font-bold">{title}</h2>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+        {products.map((item) => (
+          <Link key={item.id} to={`/product/${item.id}`} className="border rounded-lg p-3">
+            <img src={item.image} alt="" loading="lazy" className="h-28 w-full object-contain" />
+            <span className="block mt-2 text-sm line-clamp-2">{item.title}</span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
 
 const ProductPage = () => {
   const { id } = useParams();
   const [products, setProducts] = useState(null);
+  const [seen, setSeen] = useState([]);
+
+  useEffect(() => {
+    if (products?.some((item) => String(item.id) === id)) setSeen(rememberSeen(Number(id)));
+  }, [products, id]);
 
   useEffect(() => {
     let active = true;
@@ -41,15 +61,8 @@ const ProductPage = () => {
           </div>
         </div>
       </div>
-      {similar.length > 0 && <h2 className="text-xl font-bold">Similar products</h2>}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
-        {similar.map((item) => (
-          <Link key={item.id} to={`/product/${item.id}`} className="border rounded-lg p-3">
-            <img src={item.image} alt="" loading="lazy" className="h-28 w-full object-contain" />
-            <span className="block mt-2 text-sm line-clamp-2">{item.title}</span>
-          </Link>
-        ))}
-      </div>
+      <SmallList title="Similar products" products={similar} />
+      <SmallList title="You looked at" products={seen.map((other) => products.find((item) => item.id === other)).filter(Boolean).slice(0, 4)} />
     </main>
   );
 };

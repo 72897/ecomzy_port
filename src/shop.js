@@ -34,3 +34,21 @@ export function loadProducts(fetcher = fetch) {
   })();
   return loading;
 }
+
+const SEEN = "seenProducts";
+
+export function readSeen(storage = localStorage) {
+  try {
+    const list = JSON.parse(storage.getItem(SEEN));
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Puts a product in front of the list and returns the others that were seen before. */
+export function rememberSeen(id, storage = localStorage) {
+  const others = readSeen(storage).filter((other) => other !== id);
+  storage.setItem(SEEN, JSON.stringify([id, ...others].slice(0, 9)));
+  return others;
+}

@@ -17,6 +17,7 @@ In a shop with many products and no search, people scroll, give up and leave. If
 
 - Search, categories and sorting that are kept in the address, so a result can be shared
 - Product pages with similar products
+- The products you looked at last
 - Wishlist, and a filter for the highest price
 - Cart with quantities and total that stays after a reload
 - Discount codes: try `WELCOME10`

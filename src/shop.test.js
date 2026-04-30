@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { products } from "./data";
-import { categoriesOf, loadProducts, selectProducts } from "./shop";
+import { categoriesOf, loadProducts, readSeen, rememberSeen, selectProducts } from "./shop";
 
 const options = { query: "", category: "", sort: "" };
 
@@ -25,4 +25,13 @@ test("highest price and wishlist", () => {
   expect(cheap.every((product) => product.price <= 10)).toBe(true);
   expect(selectProducts(products, { ...options, ids: [2, 1] }).map((product) => product.id)).toEqual([1, 2]);
   expect(selectProducts(products, { ...options, ids: [] })).toEqual([]);
+});
+test("seen products are kept once, newest first, at most nine", () => {
+  const box = { value: "{broken", getItem: () => box.value, setItem: (_, value) => (box.value = value) };
+  expect(rememberSeen(1, box)).toEqual([]);
+  expect(rememberSeen(2, box)).toEqual([1]);
+  expect(rememberSeen(1, box)).toEqual([2]);
+  expect(readSeen(box)).toEqual([1, 2]);
+  for (let id = 3; id < 20; id++) rememberSeen(id, box);
+  expect(readSeen(box)).toHaveLength(9);
 });
