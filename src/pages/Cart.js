@@ -1,15 +1,19 @@
-import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { toast } from "react-hot-toast";
+import { clear } from "../redux/Slices/CartSlice";
 import { Link } from "react-router-dom";
 import Cartitem from "../components/Cartitem";
 
 const Cart = () => {
   const { cart } = useSelector((state) => state);
-  const [totalAmount, setTotalAmount] = useState(0);
+  const dispatch = useDispatch();
+  const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
+  const totalAmount = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
 
-  useEffect(() => {
-    setTotalAmount(cart.reduce((acc, curr) => acc + curr.price, 0));
-  }, [cart]);
+  const checkout = () => {
+    dispatch(clear());
+    toast.success("Demo order placed. No payment was taken.");
+  };
 
   return (
     <div>
@@ -32,7 +36,7 @@ const Cart = () => {
                 </div>
                 <p className="text-xl">
                   <span className="text-gray-700 font-semibold text-xl">
-                    Total Items: {cart.length}
+                    Total Items: {totalItems}
                   </span>
                 </p>
               </div>
@@ -45,7 +49,9 @@ const Cart = () => {
                 </span>{" "}
                 ${totalAmount.toFixed(2)}
               </p>
-              <button className="bg-green-700 hover:bg-purple-50 rounded-lg text-white transition duration-300 ease-linear mt-5 border-2 border-green-600 font-bold hover:text-green-700 p-3 text-xl">
+              <button
+                onClick={checkout}
+                className="bg-green-700 hover:bg-purple-50 rounded-lg text-white transition duration-300 ease-linear mt-5 border-2 border-green-600 font-bold hover:text-green-700 p-3 text-xl">
                 CheckOut Now
               </button>
             </div>

@@ -6,3 +6,8 @@ export const store = configureStore({
     cart: CartSlice.reducer,
   },
 });
+
+// Keep the cart when the page is reloaded
+store.subscribe(() => {
+  localStorage.setItem("cart", JSON.stringify(store.getState().cart));
+});

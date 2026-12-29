@@ -4,6 +4,7 @@ import { useSelector } from "react-redux";
 import { NavLink } from "react-router-dom";
 const Navbar = () => {
   const { cart } = useSelector((state) => state);
+  const count = cart.reduce((acc, item) => acc + item.quantity, 0);
   return (
     <div>
       <nav className="flex justify-between items-center h-20 max-w-6xl mx-auto">
@@ -20,9 +21,9 @@ const Navbar = () => {
           <NavLink to="/cart">
             <div className="relative">
               <FaShoppingCart className="text-2xl" />
-              {cart.length > 0 && (
+              {count > 0 && (
                 <span className="absolute -top-3 -right-3 bg-green-600 text-xs w-5 h-5 flex justify-center items-center animate-bounce rounded-full text-white  ">
-                  {cart.length}
+                  {count}
                 </span>
               )}
             </div>

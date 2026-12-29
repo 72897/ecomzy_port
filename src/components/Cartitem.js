@@ -1,6 +1,6 @@
 import { AiFillDelete } from "react-icons/ai";
 import { useDispatch } from "react-redux";
-import { remove } from "../redux/Slices/CartSlice";
+import { add, decrease, remove } from "../redux/Slices/CartSlice";
 import { toast } from "react-hot-toast";
 
 const CartItem = ({ item, itemIndex }) => {
@@ -23,7 +23,27 @@ const CartItem = ({ item, itemIndex }) => {
             {item.description}
           </h1>
           <div className="flex items-center justify-between">
-            <p className="font-bold text-lg text-green-600">${item.price}</p>
+            <p className="font-bold text-lg text-green-600">
+              ${(item.price * item.quantity).toFixed(2)}
+            </p>
+            <div className="flex items-center gap-3 font-semibold text-slate-700">
+              <button
+                aria-label="Decrease quantity"
+                disabled={item.quantity === 1}
+                onClick={() => dispatch(decrease(item.id))}
+                className="w-8 h-8 rounded-full border-2 disabled:opacity-40"
+              >
+                -
+              </button>
+              <span>{item.quantity}</span>
+              <button
+                aria-label="Increase quantity"
+                onClick={() => dispatch(add(item))}
+                className="w-8 h-8 rounded-full border-2"
+              >
+                +
+              </button>
+            </div>
             <div
               className="text-red-800  bg-red-200 group hover:bg-red-400 transition-transform duration-300 cursor-pointer rounded-full p-3 mr-3"
               onClick={removeFromCart}
