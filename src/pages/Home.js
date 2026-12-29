@@ -11,10 +11,11 @@ const Home = () => {
     setLoading(true);
     try {
       const res = await fetch(API_URL);
+      if (!res.ok) throw new Error(`Request failed: ${res.status}`);
       const data = await res.json();
       setPosts(data);
     } catch (err) {
-      console.log("error aagya bhaii");
+      console.error("Could not load products", err);
       setPosts([]);
     }
     setLoading(false);
@@ -28,7 +29,7 @@ const Home = () => {
       {loading ? (
         <Spinner />
       ) : posts.length > 0 ? (
-        <div className="grid md:grid-cols-3 sm:grid-cols-2 xs:grid-cols-1 lg:grid-cols-4 max-w-6xl p-2 mx-auto space-y-10 space-y-5 max-h-[80vh]">
+        <div className="grid md:grid-cols-3 sm:grid-cols-2 xs:grid-cols-1 lg:grid-cols-4 max-w-6xl p-2 mx-auto space-y-5 max-h-[80vh]">
           {posts.map((post) => (
             <Product key={post.id} post={post} />
           ))}
